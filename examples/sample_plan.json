@@ -1,0 +1,34 @@
+{
+  "incident_id": "safefix-c2c9a003fc5f",
+  "target": {
+    "type": "lambda",
+    "function_name": "safefix-demo",
+    "region": "us-east-1"
+  },
+  "diagnosis": {
+    "summary": "Required environment variable 'SAFEFIX_EXPECTED' is missing, and the invocation failure explicitly references it.",
+    "evidence": [
+      "GetFunctionConfiguration: key 'SAFEFIX_EXPECTED' is absent from Environment.Variables (observed keys: [])",
+      "Invoke: function_error='Unhandled'",
+      "Invoke/logs: error output explicitly references 'SAFEFIX_EXPECTED'"
+    ]
+  },
+  "actions": [
+    {
+      "action": "update_environment_variable",
+      "parameters": {
+        "key": "SAFEFIX_EXPECTED",
+        "value": "healthy-value"
+      },
+      "reason": "Restore 'SAFEFIX_EXPECTED' to its known-correct configured value."
+    }
+  ],
+  "risk": "low \u2014 single non-destructive configuration write, reversible, scoped to one function",
+  "rollback": "Re-run trigger to unset 'SAFEFIX_EXPECTED', or manually restore the prior value.",
+  "verification": [
+    "invoke function and confirm success response",
+    "confirm no new invocation errors after apply"
+  ],
+  "status": "awaiting_approval",
+  "created_at": 1787021065.1228032
+}

@@ -1,0 +1,4 @@
+# Only needed to run the real AWS-backed CLI (safefix.cli / Boto3LambdaGateway).
+# Unit tests do NOT require boto3 — they run against hand-written fakes
+# (see tests/unit/fakes.py) so CI can run them with zero AWS dependency.
+boto3>=1.34

@@ -1,0 +1,10 @@
+.env
+.venv/
+.pytest_cache/
+.safefix_state/
+__pycache__/
+*.pyc
+aws.bak
+response.json
+safefix-incident.json
+infrastructure/function.zip
